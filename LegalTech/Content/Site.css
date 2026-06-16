@@ -1,0 +1,232 @@
+/* ===========================================================
+   LegalTech - Tema oscuro "Justicia"
+   Paleta: fondos oscuros + texto blanco + acento dorado.
+   Bootstrap 5.2.3 no tiene modo oscuro nativo, por lo que se
+   estilan manualmente los controles sobre el framework.
+   =========================================================== */
+:root {
+    --bg: #0F1419;
+    --surface: #1B2230;
+    --surface-2: #252E40;
+    --border: #323B4F;
+    --text: #F5F7FA;
+    --text-muted: #9AA4B2;
+    --accent: #C9A227;
+    --accent-hover: #E0B73A;
+    --danger: #C0392B;
+    --success: #2E7D52;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    color: var(--accent);
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+/* ---------- Barra de navegacion ---------- */
+.navbar.lt-navbar {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.lt-navbar .navbar-brand {
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: .5px;
+}
+
+.lt-navbar .nav-link {
+    color: var(--text-muted);
+}
+
+.lt-navbar .nav-link:hover,
+.lt-navbar .nav-link.active {
+    color: var(--text);
+}
+
+.lt-navbar .nav-link i {
+    margin-right: .35rem;
+}
+
+/* ---------- Tarjetas y superficies ---------- */
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.card-header {
+    background-color: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+}
+
+.lt-page-title {
+    border-left: 4px solid var(--accent);
+    padding-left: .75rem;
+    margin-bottom: 1.25rem;
+}
+
+/* ---------- Tablas ---------- */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text);
+    --bs-table-hover-color: var(--text);
+    --bs-table-hover-bg: var(--surface-2);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.table > :not(caption) > * > * {
+    background-color: var(--surface);
+    color: var(--text);
+    border-bottom-color: var(--border);
+}
+
+.table thead th {
+    background-color: var(--surface-2);
+    color: var(--text);
+    border-bottom: 2px solid var(--accent);
+    text-transform: uppercase;
+    font-size: .78rem;
+    letter-spacing: .4px;
+}
+
+.table-hover > tbody > tr:hover > * {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+/* ---------- Formularios ---------- */
+.form-label {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--bg);
+    color: var(--text);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 .2rem rgba(201, 162, 39, .25);
+}
+
+.form-control::placeholder {
+    color: #6c7689;
+}
+
+.form-check-input {
+    background-color: var(--bg);
+    border-color: var(--border);
+}
+
+.form-check-input:checked {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ---------- Botones ---------- */
+.btn-accent {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+.btn-accent:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #1a1a1a;
+}
+
+.btn-outline-light {
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-outline-light:hover {
+    background-color: var(--surface-2);
+    color: var(--text);
+}
+
+/* ---------- Validacion ---------- */
+.field-validation-error,
+.validation-summary-errors {
+    color: #ff6b6b;
+}
+
+.input-validation-error {
+    border-color: var(--danger) !important;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* ---------- Login ---------- */
+.lt-login-wrapper {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lt-login-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.lt-login-brand {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.lt-login-brand i {
+    font-size: 2.5rem;
+    color: var(--accent);
+}
+
+/* ---------- Tarjetas del panel ---------- */
+.lt-stat-card {
+    text-decoration: none;
+    display: block;
+    transition: transform .12s ease, border-color .12s ease;
+}
+
+.lt-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+.lt-stat-card .lt-stat-icon {
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+.lt-stat-card .lt-stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.lt-stat-card .lt-stat-label {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: .78rem;
+    letter-spacing: .5px;
+}

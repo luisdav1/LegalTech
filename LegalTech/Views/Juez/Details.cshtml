@@ -1,0 +1,43 @@
+@model LegalTech.Models.Juez
+@{
+    ViewBag.Title = "Detalle del juez";
+}
+
+<h3 class="lt-page-title">Detalle del juez</h3>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nombres)</dt>
+            <dd class="col-sm-9">@Model.Nombres</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Apellidos)</dt>
+            <dd class="col-sm-9">@Model.Apellidos</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Identificacion)</dt>
+            <dd class="col-sm-9">@Model.Identificacion</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Email)</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Telefono)</dt>
+            <dd class="col-sm-9">@(Model.Telefono ?? "-")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Direccion)</dt>
+            <dd class="col-sm-9">@(Model.Direccion ?? "-")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.FechaNacimiento)</dt>
+            <dd class="col-sm-9">@(Model.FechaNacimiento.HasValue ? Model.FechaNacimiento.Value.ToString("yyyy-MM-dd") : "-")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.MatriculaJudicial)</dt>
+            <dd class="col-sm-9">@Model.MatriculaJudicial</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Juzgado)</dt>
+            <dd class="col-sm-9">@(Model.Juzgado ?? "-")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Categoria)</dt>
+            <dd class="col-sm-9">@(Model.Categoria ?? "-")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Especialidad)</dt>
+            <dd class="col-sm-9">@(Model.Especialidad ?? "-")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Activo)</dt>
+            <dd class="col-sm-9">@(Model.Activo ? "Activo" : "Inactivo")</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.FechaRegistro)</dt>
+            <dd class="col-sm-9">@Model.FechaRegistro.ToString("yyyy-MM-dd HH:mm")</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-accent"><i class="bi bi-pencil"></i> Editar</a>
+        <a href="@Url.Action("Index")" class="btn btn-outline-light"><i class="bi bi-arrow-left"></i> Volver</a>
+    </div>
+</div>

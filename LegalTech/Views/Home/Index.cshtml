@@ -1,0 +1,35 @@
+@{
+    ViewBag.Title = "Panel principal";
+}
+
+<h3 class="lt-page-title">Panel principal</h3>
+<p class="text-muted">Gestion de personas del sistema legal. Selecciona una categoria para administrar sus registros.</p>
+
+<div class="row g-3 mt-1">
+    @{
+        var tarjetas = new[]
+        {
+            new { Controller = "Admin", Label = "Administradores", Icon = "bi-shield-lock", Total = (int)ViewBag.TotalAdmins },
+            new { Controller = "Abogado", Label = "Abogados", Icon = "bi-briefcase", Total = (int)ViewBag.TotalAbogados },
+            new { Controller = "Cliente", Label = "Clientes", Icon = "bi-person", Total = (int)ViewBag.TotalClientes },
+            new { Controller = "Juez", Label = "Jueces", Icon = "bi-bank", Total = (int)ViewBag.TotalJueces },
+            new { Controller = "Secretario", Label = "Secretarios", Icon = "bi-journal-text", Total = (int)ViewBag.TotalSecretarios },
+            new { Controller = "Investigador", Label = "Investigadores", Icon = "bi-search", Total = (int)ViewBag.TotalInvestigadores },
+            new { Controller = "Auditor", Label = "Auditores", Icon = "bi-clipboard-check", Total = (int)ViewBag.TotalAuditores }
+        };
+    }
+    @foreach (var t in tarjetas)
+    {
+        <div class="col-12 col-sm-6 col-lg-3">
+            <a class="card lt-stat-card h-100" href="@Url.Action("Index", t.Controller)">
+                <div class="card-body d-flex align-items-center">
+                    <i class="bi @t.Icon lt-stat-icon me-3"></i>
+                    <div>
+                        <div class="lt-stat-number">@t.Total</div>
+                        <div class="lt-stat-label">@t.Label</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>

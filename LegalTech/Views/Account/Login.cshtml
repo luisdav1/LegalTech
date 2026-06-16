@@ -1,0 +1,53 @@
+@model LegalTech.Models.LoginViewModel
+@{
+    ViewBag.Title = "Iniciar sesion";
+}
+
+<div class="lt-login-wrapper">
+    <div class="card lt-login-card">
+        <div class="card-body p-4">
+            <div class="lt-login-brand">
+                <i class="bi bi-bank2"></i>
+                <h4 class="mt-2 mb-0">LegalTech</h4>
+                <small class="text-muted">Sistema de gestion legal</small>
+            </div>
+
+            @using (Html.BeginForm("Login", "Account", new { returnUrl = ViewBag.ReturnUrl }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.NombreUsuario, new { @class = "form-label" })
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        @Html.TextBoxFor(m => m.NombreUsuario, new { @class = "form-control", autofocus = "autofocus" })
+                    </div>
+                    @Html.ValidationMessageFor(m => m.NombreUsuario, "", new { @class = "field-validation-error" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Contrasena, new { @class = "form-label" })
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-key"></i></span>
+                        @Html.PasswordFor(m => m.Contrasena, new { @class = "form-control" })
+                    </div>
+                    @Html.ValidationMessageFor(m => m.Contrasena, "", new { @class = "field-validation-error" })
+                </div>
+
+                <div class="form-check mb-3">
+                    @Html.CheckBoxFor(m => m.Recordarme, new { @class = "form-check-input" })
+                    @Html.LabelFor(m => m.Recordarme, new { @class = "form-check-label" })
+                </div>
+
+                <button type="submit" class="btn btn-accent w-100">
+                    <i class="bi bi-box-arrow-in-right"></i> Ingresar
+                </button>
+            }
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

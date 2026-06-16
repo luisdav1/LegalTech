@@ -1,0 +1,61 @@
+@model IEnumerable<LegalTech.Models.Juez>
+@{
+    ViewBag.Title = "Jueces";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="lt-page-title mb-0">Jueces</h3>
+    <a href="@Url.Action("Create")" class="btn btn-accent"><i class="bi bi-plus-lg"></i> Nuevo juez</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-secondary"><i class="bi bi-info-circle"></i> No hay jueces registrados.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Nombres</th>
+                    <th>Apellidos</th>
+                    <th>Cedula</th>
+                    <th>Correo</th>
+                    <th>Matricula</th>
+                    <th>Juzgado</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Nombres</td>
+                        <td>@item.Apellidos</td>
+                        <td>@item.Identificacion</td>
+                        <td>@item.Email</td>
+                        <td>@item.MatriculaJudicial</td>
+                        <td>@item.Juzgado</td>
+                        <td>
+                            @if (item.Activo)
+                            {
+                                <span class="badge bg-success">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactivo</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-light" href="@Url.Action("Details", new { id = item.Id })" title="Detalles"><i class="bi bi-eye"></i></a>
+                            <a class="btn btn-sm btn-outline-light" href="@Url.Action("Edit", new { id = item.Id })" title="Editar"><i class="bi bi-pencil"></i></a>
+                            <a class="btn btn-sm btn-outline-light" href="@Url.Action("Delete", new { id = item.Id })" title="Eliminar"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,33 @@
+@model LegalTech.Models.Investigador
+@{
+    ViewBag.Title = "Eliminar investigador";
+}
+
+<h3 class="lt-page-title">Eliminar investigador</h3>
+
+<div class="alert alert-danger">
+    <i class="bi bi-exclamation-triangle"></i> Esta seguro de que desea eliminar este registro? Esta accion no se puede deshacer.
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Nombre completo</dt>
+            <dd class="col-sm-9">@Model.Nombres @Model.Apellidos</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Identificacion)</dt>
+            <dd class="col-sm-9">@Model.Identificacion</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Email)</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.NumeroLicencia)</dt>
+            <dd class="col-sm-9">@Model.NumeroLicencia</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        @using (Html.BeginForm("Delete", "Investigador", new { id = Model.Id }, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Eliminar</button>
+            <a href="@Url.Action("Index")" class="btn btn-outline-light"><i class="bi bi-arrow-left"></i> Cancelar</a>
+        }
+    </div>
+</div>

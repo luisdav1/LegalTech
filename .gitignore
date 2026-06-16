@@ -1,0 +1,22 @@
+# ---- Resultados de compilacion ----
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.dll
+*.pdb
+
+# ---- Visual Studio ----
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ---- NuGet (se restaura con 'nuget restore') ----
+packages/
+*.nupkg
+
+# ---- Varios ----
+*.log
+[Tt]humbs.db

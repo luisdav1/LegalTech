@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - LegalTech</title>
+    @Styles.Render("~/Content/css")
+    <link href="~/Content/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet" />
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    @if (Request.IsAuthenticated)
+    {
+        <nav class="navbar navbar-expand-lg lt-navbar mb-4">
+            <div class="container">
+                @Html.ActionLink("LegalTech", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#ltNav"
+                        aria-controls="ltNav" aria-expanded="false" aria-label="Alternar navegacion">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="ltNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Home")"><i class="bi bi-house"></i>Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Admin")"><i class="bi bi-shield-lock"></i>Admins</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Abogado")"><i class="bi bi-briefcase"></i>Abogados</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Cliente")"><i class="bi bi-person"></i>Clientes</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Juez")"><i class="bi bi-bank"></i>Jueces</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Secretario")"><i class="bi bi-journal-text"></i>Secretarios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Investigador")"><i class="bi bi-search"></i>Investigadores</a></li>
+                        <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Auditor")"><i class="bi bi-clipboard-check"></i>Auditores</a></li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item d-flex align-items-center text-muted me-3">
+                            <i class="bi bi-person-circle me-1"></i>@User.Identity.Name
+                        </li>
+                        <li class="nav-item">
+                            @using (Html.BeginForm("Logout", "Account", FormMethod.Post, new { @class = "d-inline" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-light">
+                                    <i class="bi bi-box-arrow-right"></i> Salir
+                                </button>
+                            }
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    }
+
+    <div class="container">
+        @if (TempData["Exito"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle"></i> @TempData["Exito"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        }
+        @RenderBody()
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/jqueryval")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
